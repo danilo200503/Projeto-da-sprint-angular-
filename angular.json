@@ -85,12 +85,18 @@
               }
             ],
             "styles": [
+              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.css"
+                
+  
             ],
             "scripts": []
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "e66d176a-e3c5-4cdf-88a6-a9a5fe22e30e"
   }
 }

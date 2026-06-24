@@ -1,12 +1,12 @@
 <section class="d-flex gap-3 justify-content-arround rounded-2" >
 <div class="shadow border border-black p-3">
     <h2>veiculos</h2>
-    <select>
-        <option value="">Territory</option>
-        <option value="">Mustang</option>
-        <option value="">Bronco</option>
-        <option value="">Ranger</option>
-    </select>
+<select (change)="onChangeSelect($event)">
+  <option *ngFor="let veiculo of veiculos"
+          [value]="veiculo.id">
+    {{ veiculo.vehicle }}
+  </option>
+</select>
 </div>
 <app-card [titulo]="'Total de vendas'" [valor]="veiculoSelecionado.volumeTotal" />
 <app-card [titulo]="'Conectados'" [valor]="veiculoSelecionado.connected" />
@@ -16,5 +16,10 @@
 
 <section> <img src="{{ veiculoSelecionado.img }}" alt=""> </section>
 <section> 
-  <app-car-table></app-car-table>
+  <app-car-table [vin]="veiculoSelecionado.vin"
+  [lat]="vininfos.lat"
+  [long]="vininfos.long"
+  [NivelCombustivel]="vininfos.NivelCombustivel"
+  [odometro]="vininfos.odometro"
+  [status]="vininfos.status" />
 </section>

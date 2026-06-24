@@ -11,12 +11,12 @@
         </thead>
            <tbody>
               <tr>
-                <td class="p-3"><input type="text"></td>
-                <td class="p-3">90000KM</td>
-                <td class="p-3">90%</td>
-                <td class="p-3">ON</td>
-                <td class="p-3">32.2831</td>
-                <td class="p-3">14.1625</td>
+                <td class="p-3"><input type="text" [value]="vin" readonly></td>
+                <td class="p-3">{{odometro}}KM</td>
+                <td class="p-3">{{NivelCombustivel}}%</td>
+                <td class="p-3">{{status.toUpperCase()}}</td>
+                <td class="p-3">{{lat}}</td>
+                <td class="p-3">{{long}}</td>
               </tr>
            </tbody>
 

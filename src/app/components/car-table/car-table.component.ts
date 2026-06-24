@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-car-table',
@@ -8,5 +8,10 @@ import { Component } from '@angular/core';
   styleUrl: './car-table.component.css'
 })
 export class CarTableComponent {
-
+@Input () vin: string = ""
+@Input () odometro: number =0
+@Input () NivelCombustivel: number =0
+@Input () status: string =""
+@Input () lat: number =0
+@Input () long: number =0
 }

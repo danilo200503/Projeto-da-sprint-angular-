@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { veiculo } from '../models/car';
+import { veiculo,VinInfos } from '../models/car';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +16,7 @@ export class DashboardService {
     );
   }
 
-  getVinInfos() {
-
+  getVinInfos(vin : string) {
+    return this.http.post<VinInfos>("http://localhost:3001/vehicleData", {vin})
   }
 }

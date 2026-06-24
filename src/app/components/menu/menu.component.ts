@@ -1,0 +1,16 @@
+import { Component,inject } from '@angular/core';
+import { Router } from '@angular/router';
+@Component({
+  selector: 'app-menu',
+  standalone: true,
+  imports: [],
+  templateUrl: './menu.component.html',
+  styleUrl: './menu.component.css'
+  
+})
+export class MenuComponent {
+   router = inject(Router)  
+  goToHome(){
+    this.router.navigate(['/dashboard']);
+}
+}

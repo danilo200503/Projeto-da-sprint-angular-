@@ -1,1 +1,20 @@
-<p>dashboard works!</p>
+<section class="d-flex gap-3 justify-content-arround rounded-2" >
+<div class="shadow border border-black p-3">
+    <h2>veiculos</h2>
+    <select>
+        <option value="">Territory</option>
+        <option value="">Mustang</option>
+        <option value="">Bronco</option>
+        <option value="">Ranger</option>
+    </select>
+</div>
+<app-card [titulo]="'Total de vendas'" [valor]="veiculoSelecionado.volumeTotal" />
+<app-card [titulo]="'Conectados'" [valor]="veiculoSelecionado.connected" />
+<app-card [titulo]="'Update de Software'" [valor]="veiculoSelecionado.softwareUpdate" />
+
+</section>
+
+<section> <img src="{{ veiculoSelecionado.img }}" alt=""> </section>
+<section> 
+  <app-car-table></app-car-table>
+</section>

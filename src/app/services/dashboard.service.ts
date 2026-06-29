@@ -1,22 +1,43 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { veiculo,VinInfos } from '../models/car';
+import { Observable, map } from 'rxjs';
+import { Veiculo, VeiculosResponse, VeiculoAPI, VinInfos, VinInfosAPI } from '../models/car';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class DashboardService {
+  private http = inject(HttpClient);
+  private base  = 'http://localhost:3001';
 
-  http = inject(HttpClient);
-
-  getVeiculos(): Observable<veiculo[]> {
-    return this.http.get<veiculo[]>(
-      'http://localhost:3001/vehicles'
-    );
+  getVeiculos(): Observable<Veiculo[]> {
+    return this.http
+      .get<VeiculosResponse>(`${this.base}/vehicles`)
+      .pipe(
+        map((res: VeiculosResponse) =>
+          res.vehicles.map((v: VeiculoAPI): Veiculo => ({
+            id:            v.id,
+            vehicle:       v.vehicle,
+            volumeTotal:   v.volumetotal,
+            connected:     v.connected,
+            softwareUpdates: v.softwareUpdates,
+            vin:           v.vin,
+            img:           v.img,
+          }))
+        )
+      );
   }
 
-  getVinInfos(vin : string) {
-    return this.http.post<VinInfos>("http://localhost:3001/vehicleData", {vin})
+  getVinInfos(vin: string): Observable<VinInfos> {
+    return this.http
+      .post<VinInfosAPI>(`${this.base}/vehicleData`, { vin })
+      .pipe(
+        map((r: VinInfosAPI): VinInfos => ({
+          vin,
+          odometro:        r.odometro,
+          nivelCombustivel: r.nivelCombustivel,
+          status:          r.status,
+          lat:             r.lat,
+          long:            r.long,
+        }))
+      );
   }
 }

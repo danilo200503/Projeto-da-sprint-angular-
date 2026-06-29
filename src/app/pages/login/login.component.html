@@ -1,3 +1,20 @@
-<div class="bg-img">
-  <app-login-form></app-login-form>
+<div class="paginaLogin">
+
+  <button class="botaoTema" (click)="toggleTheme()" title="Modo escuro">
+    {{ isDark ? '☀️' : '🌙' }}
+  </button>
+
+  <div class="ladoEsquerdo">
+    <img src="ranger.png" alt="Ford Ranger" class="carroLogin">
+  </div>
+
+  <div class="ladoDireito">
+    <div class="caixaLogin">
+      <img src="ford.png" alt="Ford" class="logoFormulario">
+      <h4 class="textoBoasVindas">Boas-vindas</h4>
+      <p class="textoSubtitulo">Acesse o sistema de gestão Ford</p>
+      <app-login-form />
+    </div>
+  </div>
+
 </div>

@@ -1,10 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-bem-vindo',
-  standalone: true,
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './bem-vindo.component.html',
-  styleUrls: ['./bem-vindo.component.css']
+  styleUrl: './bem-vindo.component.css'
 })
-export class BemVindoComponent {}
+export class BemVindoComponent implements OnInit {
+  email: string = '';
+
+  ngOnInit() {
+    this.email = sessionStorage.getItem('email') || '';
+  }
+}

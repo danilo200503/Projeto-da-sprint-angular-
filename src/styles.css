@@ -1,9 +1,228 @@
-/* You can add global styles to this file, and also import other style files */
-+{
-padding: 0;
-margin: 0;
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+
+:root {
+  --ford-blue: #003976;
+  --ford-light-blue: #0066cc;
+  --ford-accent: #1e90ff;
+  --ford-white: #ffffff;
+  --ford-gray: #f5f5f5;
+  --ford-dark-gray: #333333;
+  --ford-border: #dee2e6;
+  --ford-success: #28a745;
+  --ford-shadow: 0 2px 8px rgba(0, 57, 118, 0.12);
+  --ford-shadow-hover: 0 4px 16px rgba(0, 57, 118, 0.2);
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f7fa;
+  --bg-card: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #555;
+  --border-color: #dee2e6;
+  --navbar-bg: var(--ford-blue);
+  --table-bg: #ffffff;
+  --table-stripe: #f8f9fa;
+  --input-bg: #ffffff;
+  --input-text: #333;
+  --select-bg: #ffffff;
 }
-body{
-    border-size: border-box;
-    height: 100vh;
+
+[data-theme="dark"] {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-card: #1c2230;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --border-color: #30363d;
+  --navbar-bg: #0d1b2e;
+  --table-bg: #1c2230;
+  --table-stripe: #22303d;
+  --input-bg: #1c2230;
+  --input-text: #e6edf3;
+  --select-bg: #1c2230;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+.barraNavegacao {
+  background-color: var(--navbar-bg) !important;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  padding: 0.5rem 1.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.barraNavegacao .navbar-brand img {
+  height: 36px;
+  filter: brightness(0) invert(1);
+}
+
+.barraNavegacao .nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+  padding: 0.5rem 1rem;
+}
+
+.barraNavegacao .nav-link:hover {
+  color: #ffffff !important;
+}
+
+.cartao {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--ford-shadow);
+  transition: box-shadow 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.cartao:hover {
+  box-shadow: var(--ford-shadow-hover);
+}
+
+.cartao .tituloCartao {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cartao .valorCartao {
+  color: var(--ford-blue);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+[data-theme="dark"] .cartao .valorCartao {
+  color: var(--ford-accent);
+}
+
+.botaoPrincipal {
+  background-color: var(--ford-blue);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.botaoPrincipal:hover {
+  background-color: var(--ford-light-blue);
+  color: white;
+  transform: translateY(-1px);
+}
+
+.botaoPrincipal:active {
+  transform: translateY(0);
+}
+
+.campoTexto {
+  background-color: var(--input-bg) !important;
+  color: var(--input-text) !important;
+  border-color: var(--border-color) !important;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.campoTexto:focus {
+  border-color: var(--ford-light-blue) !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25) !important;
+}
+
+.selectEstilizado {
+  background-color: var(--select-bg) !important;
+  color: var(--input-text) !important;
+  border-color: var(--border-color) !important;
+}
+
+.tabelaEstilizada {
+  background-color: var(--table-bg);
+  color: var(--text-primary);
+}
+
+.tabelaEstilizada thead th {
+  background-color: var(--ford-blue);
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  padding: 0.75rem 1rem;
+}
+
+.tabelaEstilizada tbody tr {
+  background-color: var(--table-bg);
+  transition: background-color 0.15s;
+}
+
+.tabelaEstilizada tbody tr:nth-child(even) {
+  background-color: var(--table-stripe);
+}
+
+.tabelaEstilizada tbody tr:hover {
+  background-color: rgba(0, 102, 204, 0.08);
+}
+
+.tabelaEstilizada tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.botaoModoEscuro {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: white;
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.botaoModoEscuro:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: white;
+}
+
+.wrapperPagina {
+  min-height: calc(100vh - 60px);
+  background-color: var(--bg-secondary);
+  transition: background-color 0.3s ease;
+}
+
+.cabecalhoSecao {
+  color: var(--ford-blue);
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-left: 4px solid var(--ford-blue);
+  padding-left: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+[data-theme="dark"] .cabecalhoSecao {
+  color: var(--ford-accent);
+  border-left-color: var(--ford-accent);
+}
+
+label {
+  color: var(--text-secondary) !important;
 }

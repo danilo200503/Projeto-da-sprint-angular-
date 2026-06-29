@@ -1,0 +1,94 @@
+.paginaBoasVindas {
+  min-height: calc(100vh - 62px);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  transition: background-color .3s;
+}
+
+.layoutPrincipal {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: calc(100vh - 62px);
+}
+
+.wrapperCartao {
+  flex: 0 0 380px;
+  max-width: 380px;
+}
+
+.cartaoBoasVindas {
+  padding: 2.5rem 2rem;
+  position: relative;
+}
+
+.barraAzul {
+  width: 40px;
+  height: 4px;
+  background: var(--ford-blue);
+  border-radius: 2px;
+  margin-bottom: 1.1rem;
+}
+[data-theme="dark"] .barraAzul { background: var(--ford-accent); }
+
+.tituloPrincipal {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: .3rem;
+  line-height: 1.25;
+}
+
+.subtitulo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ford-blue);
+  margin-bottom: .5rem;
+}
+[data-theme="dark"] .subtitulo { color: var(--ford-accent); }
+
+.emailUsuario {
+  font-size: .82rem;
+  color: var(--text-secondary);
+  margin-bottom: .75rem;
+}
+
+.descricaoTexto {
+  font-size: .92rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.wrapperCarro {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.imagemCarro {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 40px rgba(0,57,118,.18));
+  transition: transform .4s ease;
+}
+.imagemCarro:hover { transform: scale(1.02) translateY(-4px); }
+
+@media (max-width: 900px) {
+  .layoutPrincipal {
+    flex-direction: column;
+    padding: 2rem 1.25rem;
+    gap: 1.5rem;
+  }
+  .wrapperCartao { flex: none; width: 100%; max-width: 100%; }
+  .wrapperCarro  { width: 100%; }
+  .imagemCarro   { max-width: 100%; }
+}

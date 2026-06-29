@@ -1,0 +1,94 @@
+.paginaLogin {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.botaoTema {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 300;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,57,118,0.9);
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  transition: transform .2s, background .2s;
+}
+.botaoTema:hover { transform: scale(1.1); background: var(--ford-blue); }
+
+.ladoEsquerdo {
+  flex: 1 1 58%;
+  background: linear-gradient(150deg, #001535 0%, #002d66 50%, #004da8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.carroLogin {
+  width: 88%;
+  max-width: 640px;
+  height: auto;
+  object-fit: contain;
+  transform: translateY(6%);
+  filter: drop-shadow(0 -16px 60px rgba(30,144,255,0.3));
+}
+
+.ladoDireito {
+  flex: 0 0 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 2.5rem;
+  background: var(--bg-primary);
+  overflow-y: auto;
+}
+
+.caixaLogin {
+  width: 100%;
+  max-width: 320px;
+}
+
+.logoFormulario {
+  height: 52px;
+  width: auto;
+  display: block;
+  margin: 0 auto 1.5rem;
+}
+
+.textoBoasVindas {
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ford-blue);
+  margin-bottom: .15rem;
+}
+[data-theme="dark"] .textoBoasVindas { color: var(--ford-accent); }
+
+.textoSubtitulo {
+  text-align: center;
+  font-size: .85rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 768px) {
+  .paginaLogin { flex-direction: column; height: auto; min-height: 100vh; }
+  .ladoEsquerdo  { flex: 0 0 220px; height: 220px; }
+  .carroLogin    { width: 80%; transform: none; }
+  .ladoDireito   { flex: 1; padding: 2rem 1.25rem; }
+  .ladoDireito,
+  .caixaLogin    { max-width: 100%; }
+}

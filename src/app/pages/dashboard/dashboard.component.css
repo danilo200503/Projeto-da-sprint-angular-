@@ -1,0 +1,127 @@
+.containerDashboard {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+}
+
+.cabecalhoDash { margin-bottom: 1.5rem; }
+
+.tituloDash {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ford-blue);
+  margin-bottom: .1rem;
+}
+[data-theme="dark"] .tituloDash { color: var(--ford-accent); }
+
+.subtituloDash {
+  font-size: .85rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.linhaCartoes {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: start;
+}
+
+.dicaVin {
+  font-size: .72rem;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.linhaConteudoPrincipal {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1rem;
+}
+
+.cartaoImagemVeiculo {
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg,var(--bg-card) 60%,rgba(0,57,118,.04) 100%);
+}
+
+.imagemVeiculoPrincipal {
+  max-height: 230px;
+  max-width: 95%;
+  object-fit: contain;
+  transition: transform .3s ease;
+}
+.cartaoImagemVeiculo:hover .imagemVeiculoPrincipal {
+   transform: scale(1.03); }
+
+.nomeVeiculoSobreposto {
+  position: absolute;
+  bottom: .75rem;
+  left: 1rem;
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--ford-blue);
+  opacity: .65;
+}
+[data-theme="dark"] .nomeVeiculoSobreposto { color: var(--ford-accent); }
+
+.cartaoBuscaVin { min-height: 250px; }
+
+.resultadoVin {
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.linhaResultadoVin {
+  display: flex;
+  align-items: center;
+  padding: .45rem .75rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: .875rem;
+}
+.linhaResultadoVin:last-child { border-bottom: none; }
+.rotuloVin {
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 110px;
+  flex-shrink: 0;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.valorVin  { color: var(--text-primary); font-weight: 500; }
+.codigoVinPequeno {
+  font-family: monospace;
+  font-size: .8rem;
+  background: var(--bg-secondary);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+}
+
+.badgeStatus {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 12px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.statusOnline  { background:#d4edda; color:#155724; }
+.statusOffline { background:#f8d7da; color:#721c24; }
+
+@media (max-width: 1100px) {
+  .linhaConteudoPrincipal { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .linhaCartoes { grid-template-columns: 1fr 1fr; }
+  .containerDashboard { padding: 1rem; }
+}
+@media (max-width: 480px) {
+  .linhaCartoes { grid-template-columns: 1fr; }
+}

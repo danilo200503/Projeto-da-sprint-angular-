@@ -1,32 +1,13 @@
 import { Routes } from '@angular/router';
+import { LoginComponent } from './pages/login/login.component';
+import { HomeComponent } from './pages/home/home.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { loginGuard } from './guards/login.guard';
 
 export const routes: Routes = [
-    {
-    path: "",
-    pathMatch: "full",
-  
-    loadComponent: () => {
-        return import("./pages/login/login.component")
-        .then(c=> c.LoginComponent)
-    }
-    },
-    {
-    path: "home",
-    pathMatch: "full",
-      canActivate: [loginGuard],
-    loadComponent: () => {
-        return import("./pages/home/home.component")
-        .then(c=> c.HomeComponent)
-    }
-    },
-        {
-    path: "dashboard",
-    pathMatch: "full",
-     canActivate: [loginGuard],
-    loadComponent: () => {
-        return import("./pages/dashboard/dashboard.component")
-        .then(c=> c.DashboardComponent)
-    }
-    },
+  { path: '', component: LoginComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'home', component: HomeComponent, canActivate: [loginGuard] },
+  { path: 'dashboard', component: DashboardComponent, canActivate: [loginGuard] },
+  { path: '**', redirectTo: '' }
 ];

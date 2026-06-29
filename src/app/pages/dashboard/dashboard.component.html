@@ -1,25 +1,129 @@
-<section class="d-flex gap-3 justify-content-arround rounded-2" >
-<div class="shadow border border-black p-3">
-    <h2>veiculos</h2>
-<select (change)="onChangeSelect($event)">
-  <option *ngFor="let veiculo of veiculos"
-          [value]="veiculo.id">
-    {{ veiculo.vehicle }}
-  </option>
-</select>
+<app-menu />
+
+<div class="wrapperPagina">
+  <div class="containerDashboard">
+
+    <div class="cabecalhoDash">
+      <h1 class="tituloDash">Dashboard FORD</h1>
+      <p class="subtituloDash">Sistema de gestão de frota</p>
+    </div>
+
+    @if (loadingVeiculos) {
+      <div class="text-center py-5">
+        <div class="spinner-border" style="color:var(--ford-blue);"></div>
+        <p class="mt-2" style="color:var(--text-secondary);">Carregando veículos...</p>
+      </div>
+    }
+
+    @if (!loadingVeiculos) {
+
+      <div class="linhaCartoes">
+
+        <div class="cartao p-3 vehicle-selector-card">
+          <div class="tituloCartao mb-2">Veículo</div>
+          <select class="form-select selectEstilizado"
+                  [(ngModel)]="veiculoSelecionadoId"
+                  (ngModelChange)="onSelectChange($event)">
+            @for (v of veiculos; track v.id) {
+              <option [value]="v.id">{{ v.vehicle }}</option>
+            }
+          </select>
+          @if (veiculoSelecionado.vin) {
+            <small class="dicaVin mt-1 d-block">VIN: {{ veiculoSelecionado.vin }}</small>
+          }
+        </div>
+
+        <app-card titulo="Total de Vendas"  [valor]="veiculoSelecionado.volumeTotal" />
+        <app-card titulo="Conectados"        [valor]="veiculoSelecionado.connected" />
+        <app-card titulo="Update Software"   [valor]="veiculoSelecionado.softwareUpdates" />
+
+      </div>
+
+      <div class="linhaConteudoPrincipal">
+
+        <div class="cartao cartaoImagemVeiculo">
+          <img [src]="getCarImg(veiculoSelecionado)"
+               [alt]="veiculoSelecionado.vehicle"
+               class="imagemVeiculoPrincipal"
+               (error)="onImgError($event)">
+          <div class="nomeVeiculoSobreposto">{{ veiculoSelecionado.vehicle }}</div>
+        </div>
+
+        <div class="cartao cartaoBuscaVin p-3">
+          <div class="cabecalhoSecao mb-2">Pesquisa por VIN</div>
+          <p class="dicaVin">Informe o código VIN para obter os dados do veículo.</p>
+
+          <div class="input-group mb-3">
+            <input type="text"
+                   class="form-control campoTexto"
+                   placeholder="Ex: 2FRHDUYS2Y63NHD22454"
+                   [(ngModel)]="vinBusca"
+                   (keyup.enter)="buscarPorVin()">
+            <button class="botaoPrincipal" (click)="buscarPorVin()" [disabled]="loadingVin">
+              @if (loadingVin) {
+                <span class="spinner-border spinner-border-sm me-1"></span>
+              }
+              {{ loadingVin ? 'Buscando...' : 'Buscar' }}
+            </button>
+          </div>
+
+          @if (vinNaoEncontrado) {
+            <div class="alert alert-warning py-2 small">
+               Nenhum veículo encontrado com este VIN.
+            </div>
+          }
+
+          @if (vinBuscaResult) {
+            <div class="resultadoVin">
+              <div class="linhaResultadoVin">
+                <span class="rotuloVin">VIN</span>
+                <span class="valorVin codigoVinPequeno">{{ vinBuscaResult.vin }}</span>
+              </div>
+              <div class="linhaResultadoVin">
+                <span class="rotuloVin">Odômetro</span>
+                <span class="valorVin">{{ vinBuscaResult.odometro | number }} KM</span>
+              </div>
+              <div class="linhaResultadoVin">
+                <span class="rotuloVin">Combustível</span>
+                <span class="valorVin">{{ vinBuscaResult.nivelCombustivel }}%</span>
+              </div>
+              <div class="linhaResultadoVin">
+                <span class="rotuloVin">Status</span>
+                <span class="valorVin">
+                  <span class="badgeStatus"
+                        [class.statusOnline]="isOnline(vinBuscaResult.status)"
+                        [class.statusOffline]="!isOnline(vinBuscaResult.status)">
+                    {{ statusLabel(vinBuscaResult.status) }}
+                  </span>
+                </span>
+              </div>
+              <div class="linhaResultadoVin">
+                <span class="rotuloVin">Latitude</span>
+                <span class="valorVin">{{ vinBuscaResult.lat }}</span>
+              </div>
+              <div class="linhaResultadoVin">
+                <span class="rotuloVin">Longitude</span>
+                <span class="valorVin">{{ vinBuscaResult.long }}</span>
+              </div>
+            </div>
+          }
+        </div>
+
+      </div>
+
+      <div class="cartao mt-3">
+        <div class="p-3 pb-0">
+          <div class="cabecalhoSecao">Dados do Veículo Selecionado</div>
+        </div>
+        <app-car-table
+          [vin]="veiculoSelecionado.vin"
+          [odometro]="vinInfos.odometro"
+          [nivelCombustivel]="vinInfos.nivelCombustivel"
+          [status]="vinInfos.status"
+          [lat]="vinInfos.lat"
+          [long]="vinInfos.long" />
+      </div>
+
+    }
+  </div>
 </div>
-<app-card [titulo]="'Total de vendas'" [valor]="veiculoSelecionado.volumeTotal" />
-<app-card [titulo]="'Conectados'" [valor]="veiculoSelecionado.connected" />
-<app-card [titulo]="'Update de Software'" [valor]="veiculoSelecionado.softwareUpdate" />
-
-</section>
-
-<section> <img src="{{ veiculoSelecionado.img }}" alt=""> </section>
-<section> 
-  <app-car-table [vin]="veiculoSelecionado.vin"
-  [lat]="vininfos.lat"
-  [long]="vininfos.long"
-  [NivelCombustivel]="vininfos.NivelCombustivel"
-  [odometro]="vininfos.odometro"
-  [status]="vininfos.status" />
-</section>

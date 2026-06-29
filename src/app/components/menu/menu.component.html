@@ -1,12 +1,29 @@
-<button class="btn btn-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
-  Menu
-</button>
+<nav class="navbar barraNavegacao navbar-expand-lg">
+  <div class="container-fluid">
 
-<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-  <div class="offcanvas-header">
-    <h5 class="offcanvas-title" id="offcanvasExampleLabel">Ford</h5>
+    <button class="navbar-toggler border-0 p-1" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+            aria-expanded="false">
+      <span style="color:white;font-size:1.4rem;">&#9776;</span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+        <li class="nav-item">
+          <a class="nav-link" (click)="goToHome()" style="cursor:pointer;">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="goToDashboard()" style="cursor:pointer;">Dashboard</a>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <button class="botaoModoEscuro" (click)="toggleTheme()">
+          <span>{{ isDark ? '☀️' : '🌙' }}</span>
+          <span>{{ isDark ? 'Claro' : 'Escuro' }}</span>
+        </button>
+        <button class="btn btn-outline-light btn-sm px-3" (click)="logout()">Sair</button>
+      </div>
+    </div>
+
   </div>
-  <div class="offcanvas-body">
-    <button class="btn btn-primary" (click)="goToHome()">Dashboard</button>
-  </div>
-</div>
+</nav>
